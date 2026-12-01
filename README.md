@@ -5,12 +5,68 @@ Library for reading metadata from audio files.
 
 Unlike other more specialized libraries, this library doesn't prioritize
 support for everything the tagging formats have to offer but it prioritizes to
-supporting the basic metadata in as formats as possible. In short it won't read
-everyting from the file, but it aims to read the essentials from every file.
+supporting the basic metadata in as many formats as possible. In short it won't
+read everyting from the file, but it aims to read the essentials from every
+file.
 
 On the other it is made in a extensible way, so if you would like to create
 your own reader for some specific tag format, it is simple to integrate it
 alongside with the readers supported in this library.
+
+## Example
+
+### Basic
+The easiest way to read the audio tags is with `ratag::Basic::from_file()`:
+```rust no_run
+let tag = ratag::BasicTag::from_file("path/to/file.mp3").unwrap();
+```
+
+This will produce box of the tag because the tag structure is quite large. If
+you would like to avoid the box, you can use the general api:
+```rust no_run
+let mut tag = ratag::BasicTag::default();
+ratag::read_tag_from_file("path/to/file.mp3", &mut tag, &ratag::trap::Skip)
+    .unwrap();
+```
+The third argument determines what will happen on recoverable errors. You can
+implement your own logic for that, but most of the time you want to just
+recover, so you can use `Skip` which will just ignore the recoverable errors.
+
+### Images
+The basic tag doesn't try to read images. Reading images may take time and in
+most use cases you either need to read all the metadata or only the image. If
+you would like to read image, you can use `Picture` instead of `BasicTag`:
+```rust no_run
+let picture = ratag::Picture::read_cover("path/to/file.mp3").unwrap();
+```
+Audio files can contain multiple pictures. The function `read_cover` will try
+to find the most representing cover picture. If there is no cover, it will
+accept any other image. The behaviour can be modified.
+
+If you would like to read image and tags at the same time see
+[advanced usage](#advanced-usage).
+
+### Advanced usage
+Ratag is flexible in what it tries to read from the file. It provides 3 basic
+tags: `BasicTag` (or just `Basic`), `Picture` and `Probe` which will satisfy
+the major use cases. If you need to read more specific set of informations from
+the file or you have your own container for the tag and you want to optimize
+the reading, you can read directly into your own tag type. All you need to do
+is implement the trait `ratag::TagStore`. Than you can use the core functions
+for reading the tags into it (`ratag::read_tag`, `ratag::read_tag_from_file`,
+...).
+
+### Using with custom formats
+When you have implementation of your format reading logic, you can create
+structure and implement for it the trait `ratag::TagRead`. Than you can just
+supply list of all formats you want to read to the function
+`ratag::read_any_tag` or `ratag::read_any_tag_from_file` and you can include
+any number of formats implemented by ratag.
+
+If your format is in the ogg container, you can use the ogg reader implemented
+by ratag in a simmilar way.
+
+## Support
 
 Data that this library aims to be capable of reading:
 - Title, Album, Artists, Track, Track count, Year, Date, Time, Disc, Disc
