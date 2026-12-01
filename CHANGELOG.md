@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## future
+## v0.3.0
 ### Breaking changes
 - `ogg::OggStream::read_page` now takes additional argument for segments.
 - `ogg::OggPacketStream::next_page` now tages additional argument for segments.
