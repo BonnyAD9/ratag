@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## future
+### New features
+- Add support for opus in ogg container.
+
 ## v0.3.0
 ### Breaking changes
 - `ogg::OggStream::read_page` now takes additional argument for segments.

@@ -13,7 +13,7 @@ use std::{
 
 use crate::{
     Error, Result, TagFormat, TagRead, TagStore, TagType, bread::Bread,
-    trap::Trap, vorbis::OggVorbis,
+    opus::OggOpus, trap::Trap, vorbis::OggVorbis,
 };
 
 pub use self::{
@@ -25,7 +25,7 @@ pub use self::{
 
 macro_rules! all_ogg_tags {
     () => {
-        [&OggVorbis]
+        [&OggVorbis, &OggOpus]
     };
 }
 
@@ -42,7 +42,7 @@ pub struct Ogg<C = ()>(pub C);
 
 impl<C> TagFormat for Ogg<C> {
     fn extensions(&self) -> &[&str] {
-        &["ogg"]
+        &["ogg", "opus"]
     }
 }
 

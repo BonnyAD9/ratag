@@ -17,6 +17,7 @@ pub mod id3;
 pub mod mp4;
 mod named_file;
 pub mod ogg;
+pub mod opus;
 mod parsers;
 /// Module for reading tags from riff files.
 pub mod riff;
