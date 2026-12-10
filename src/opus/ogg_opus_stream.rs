@@ -1,7 +1,11 @@
 use std::io::Cursor;
 
 use crate::{
-    Error, Result, TagStore, bread::Bread, ogg::{OggPacketStream, OggStream}, trap::Trap, vorbis_comment,
+    Error, Result, TagStore,
+    bread::Bread,
+    ogg::{OggPacketStream, OggStream},
+    trap::Trap,
+    vorbis_comment,
 };
 
 #[derive(Debug, Default)]
@@ -35,7 +39,7 @@ impl<S: TagStore, T: Trap> OggStream<S, T> for OggOpusStream {
                 }
                 if packet[8] != 1 {
                     return Err(Error::Unsupported(
-                        "Ogg Opus version other than 1"
+                        "Ogg Opus version other than 1",
                     ));
                 }
                 continue;
