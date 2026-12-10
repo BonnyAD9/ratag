@@ -64,6 +64,9 @@ pub enum Error {
     /// Vorbis framing bit is unset.
     #[error("Vorbis framing bit is unset.")]
     VorbisFramingBitUnset,
+    /// Invalid opus packet encountered.
+    #[error("Invalid opus packet encountered.")]
+    InvalidOpusPacket,
     /// The value is out of range.
     #[error("The value of {0} is out of range.")]
     OutOfRange(&'static str),
