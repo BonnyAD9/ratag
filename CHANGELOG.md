@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## future
+## v0.3.1
 ### New features
 - Add support for opus in ogg container.
 
